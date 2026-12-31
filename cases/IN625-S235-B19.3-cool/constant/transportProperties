@@ -1,0 +1,113 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      transportProperties;
+}
+
+interfaceTrackingScheme isoAdvector;
+electromagnetics false;
+
+phases (metal gas);
+
+metal
+{
+    transportModel  Newtonian;
+
+    nu              8.293839e-07;
+
+    rho             8440;
+
+    Tsolidus        1563.15;
+    Tliquidus       1623.15;
+    LatentHeat      227000;
+    beta            5e-05;
+
+    poly_kappa_solid    (5.028020e+00 1.743831e-02 0 0 0 0 0 0);
+    poly_kappa_liquid   (3.005000e+01 0.000000e+00 0 0 0 0 0 0);
+
+    poly_kappa      (1.6225440191e+01 -3.9537894474e-02 9.6259562533e-05 -6.7316050162e-08 1.9517718907e-11 -2.0457842877e-15 0 0);
+
+    poly_cp_solid       (3.115197e+02 3.366654e-01 -7.002872e-05 0 0 0 0 0);
+    poly_cp_liquid      (7.350000e+02 0.000000e+00 0 0 0 0 0 0);
+
+    Elec_conductivity   670000;
+    Mag_permitivity     1.25664e-6;
+}
+
+gas
+{
+    transportModel  Newtonian;
+
+    nu              1.37417e-05;
+    rho             1.6228;
+
+    Tsolidus        1.0;
+    Tliquidus       10.0;
+    LatentHeat      1;
+    beta            3.33e-3;
+
+    poly_kappa      (8.400000e-03 3.100000e-05 0 0 0 0 0 0);
+    poly_cp         (520.3 0 0 0 0 0 0 0);
+
+    Elec_conductivity   0.6699999999999999;
+    Mag_permitivity     1.25664e-6;
+}
+
+sigma               1.8;
+Marangoni_Constant  -0.0001;
+
+darcy_A             1.728e9;
+
+p0                  101300;
+
+Tvap                1.0e6;
+Mm                  0.05869;
+LatentHeatVap       6.43e6;
+
+emS                 0.4;
+emL                 0.4;
+
+h_conv_Wm2K         8;
+
+TRef                TRef [0 0 0 1 0 0 0] 300;
+
+marangoni_mushy     true;
+
+plate
+{
+    plate_top_z_m   0;
+    rho             7850;
+    nu              7.643312e-07;
+    Tsolidus        1750;
+    Tliquidus       1770;
+    LatentHeat      2.47e5;
+    beta            1e-4;
+
+    cp_solid        table
+    (
+        (293.15 439.8) (333.15 465.8) (373.15 487.6) (413.15 506.2) (453.15 522.3) (493.15 536.9)
+        (533.15 550.8) (573.15 564.7) (613.15 579.7) (653.15 596.5) (693.15 616.0) (733.15 639.1)
+        (773.15 666.5) (813.15 699.2) (853.15 738.0) (873.15 760.2) (893.15 776.2) (913.15 798.7)
+        (933.15 832.7) (953.15 890.2) (973.15 1008.2) (978.15 1060.0) (983.15 1130.4) (988.15 1231.3)
+        (993.15 1388.3) (998.15 1666.2) (1001.15 1966.2) (1003.15 2291.2) (1004.15 2523.4) (1005.15 2833.0)
+        (1006.15 3266.4) (1007.15 3916.5) (1008.05 4860.2) (1008.15 5000.0) (1009.15 4109.0) (1010.15 3515.0)
+        (1011.15 3090.7) (1013.15 2525.0) (1015.15 2165.0) (1018.15 1817.9) (1023.15 1482.9) (1028.15 1287.5)
+        (1033.15 1159.5) (1043.15 1001.9) (1053.15 908.7) (1073.15 803.3) (1093.15 745.2) (1123.15 694.7)
+        (1153.15 664.6) (1173.15 650.0) (1473.15 650.0) (5000 650)
+    );
+    cp_liquid       800;
+    kappa_solid     table
+    (
+        (293.15 53.334) (1073.15 27.36) (1100 27.3) (5000 27.3)
+    );
+    kappa_liquid    34;
+    sigma           1.2;
+    Marangoni_Constant -0.0004;
+    Elec_conductivity 770000;
+    emS             0.4;
+    emL             0.1;
+    darcy_A         1.481e9;
+}

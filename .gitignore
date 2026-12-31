@@ -1,0 +1,10 @@
+lnInclude/
+linux64*/
+cases/*/0/
+cases/*/[0-9]*/
+cases/*/processor*/
+cases/*/constant/polyMesh/
+cases/*/postProcessing/
+cases/*/dynamicCode/
+log.*
+cases/*/VTKs/

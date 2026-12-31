@@ -1,0 +1,52 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      caseParameters;
+}
+
+arc_power_W       1436.088;
+
+arc_rb_m          0.002;
+
+arc_eta           0.77;
+
+arc_voltage_V     23.5;
+arc_Hd_W          1404.827;
+
+travel_speed_m_s  0.00525;
+arc_x0_m          -0.005;
+
+arc_y0_m          0;
+arc_z0_m          0;
+
+arc_current_A     157;
+sigma_p_m         0.002;
+arc_p_zmax_m      0.012;
+
+arc_lorentz       true;
+sigma_j_m         0.00282843;
+substrate_L_m     0.005;
+
+arc_current_solve     true;
+arc_ground_patch      substrateBottom;
+arc_joule             true;
+arc_lorentz_bodyforce true;
+B_applied_T           (0 0 0);
+
+sym               full;
+
+droplet_radius_m       0.000791;
+droplet_v_impact_m_s   0.496;
+droplet_T_K            2673.0;
+wire_volume_rate_m3_s  9.55565e-08;
+droplet_standoff_m     0.0005;
+droplet_momentum       pressure;
+droplet_T_inject_K     1623.15;
+cavity_source          true;
+cavity_anchor_z_m      0;
+
+arc_current_surface_fix true;
+arc_self_field          ampere;

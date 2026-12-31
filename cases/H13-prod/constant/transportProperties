@@ -1,0 +1,75 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      transportProperties;
+}
+
+interfaceTrackingScheme isoAdvector;
+electromagnetics false;
+
+phases (metal gas);
+
+metal
+{
+    transportModel  Newtonian;
+
+    nu              1.346154e-05;
+
+    rho             7800;
+
+    Tsolidus        1585;
+    Tliquidus       1725;
+    LatentHeat      274000;
+    beta            0.0001;
+
+    poly_kappa_solid    (1.839000e+01 7.520000e-03 0 0 0 0 0 0);
+    poly_kappa_liquid   (3.040000e+02 0.000000e+00 0 0 0 0 0 0);
+
+    poly_kappa      (-4.9603265718e+02 2.7854480165e+00 -5.0948872631e-03 3.9848741949e-06 -1.3429528549e-09 1.6266034425e-13 0 0);
+
+    poly_cp_solid       (3.948000e+02 2.142000e-01 0 0 0 0 0 0);
+    poly_cp_liquid      (8.239600e+02 0.000000e+00 0 0 0 0 0 0);
+
+    Elec_conductivity   770000;
+    Mag_permitivity     1.25664e-6;
+}
+
+gas
+{
+    transportModel  Newtonian;
+
+    nu              1.37417e-05;
+    rho             1.6228;
+
+    Tsolidus        1.0;
+    Tliquidus       10.0;
+    LatentHeat      1;
+    beta            3.33e-3;
+
+    poly_kappa      (8.400000e-03 3.100000e-05 0 0 0 0 0 0);
+    poly_cp         (520.3 0 0 0 0 0 0 0);
+
+    Elec_conductivity   0.77;
+    Mag_permitivity     1.25664e-6;
+}
+
+sigma               1.2;
+Marangoni_Constant  -0.00043;
+
+p0                  101300;
+
+Tvap                1.0e6;
+Mm                  0.05585;
+LatentHeatVap       6.09e6;
+
+emS                 0.4;
+emL                 0.1;
+
+h_conv_Wm2K         8;
+
+TRef                TRef [0 0 0 1 0 0 0] 300;
+
+darcy_A           1.6e+11;
